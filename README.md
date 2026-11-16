@@ -13,7 +13,7 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
 - Build the graphical user interface.
 - Connect the GUI with the game logic.
 
-==> Members 2 & 3 (Mahmoud Abbass , Mahmoud Samy) — Minimax & Alpha-Beta Pruning
+==> Members 2 & 3 (Mohamed Ali , Mustafa Medhat) — Minimax & Alpha-Beta Pruning
 
 - Implement the recursive Minimax algorithm.
 - Handle MAX and MIN player roles.
@@ -21,7 +21,7 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
 - Determine search depth.
 - Return the best move for the AI.
 
-==> Members 4 & 5 (Mohamed Ali , Mustafa Medhat) — Heuristic Design
+==> Members 4 & 5 (Mahmoud Abbass , Mahmoud Samy) — Heuristic Design
 
 - Design the Cubic-specific evaluation function.
 - Define scoring rules for board patterns.
