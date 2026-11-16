@@ -1,6 +1,10 @@
-# cubic-player-ai
-An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Functions.
+# Qubic-player-ai
 
+- Introduction: This project aims to create an intelligent player for Cubic, a variant of Tic-Tac-Toe played on a
+4x4x4 three-dimensional grid. The player will make strategic moves using artificial intelligence techniques,
+specifically the Minimax algorithm, Alpha-Beta Pruning, and heuristic functions.
+
+------------------------------------------
 
 ==>Team Responsibilities :
 
