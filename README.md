@@ -1,6 +1,42 @@
 # cubic-player-ai
 An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Functions.
 
+
+==>Team Responsibilities :
+
+==> Member 1 — Game Engine & GUI
+
+- Design the 4×4×4 game board representation.
+- Implement valid move handling.
+- Implement winning conditions and draw detection.
+- Manage game states.
+- Build the graphical user interface.
+- Connect the GUI with the game logic.
+
+==> Members 2 & 3 — Minimax & Alpha-Beta Pruning
+
+- Implement the recursive Minimax algorithm.
+- Handle MAX and MIN player roles.
+- Implement Alpha-Beta Pruning.
+- Determine search depth.
+- Return the best move for the AI.
+
+==> Members 4 & 5 — Heuristic Design
+
+- Design the Cubic-specific evaluation function.
+- Define scoring rules for board patterns.
+- Evaluate winning opportunities and threats.
+- Determine suitable heuristic weights.
+
+==> Member 6 — Optimization & Integration
+
+- Improve AI performance.
+- Apply Move Ordering and Iterative Deepening.
+- Explore Transposition Tables.
+- Integrate Game Engine, AI, and GUI modules.
+
+------------------------------------------
+
 ==> General Rules:
 
 1. Board Representation : 
