@@ -16,6 +16,8 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
 
 3. Move Representation:
     - Each move will be a Tuple: (layer, row, col)
+    - make_move() will return a new board after applying the move,
+  without modifying the original board.
 
 4. Game Engine Functions:
     => create_board()
@@ -29,6 +31,10 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
     => evaluate_board(board, ai_player)
     
     'It takes the board as input and returns a number representing an evaluation of the game state from the AI's perspective.'
+
+    - Positive heuristic scores represent favorable states for the AI.
+    - Negative heuristic scores represent favorable states for the Human.
+    - Zero represents a neutral state.
 
 6. Minimax Function:
     => find_best_move(board, depth, ai_player)
