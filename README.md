@@ -4,7 +4,7 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
 
 ==>Team Responsibilities :
 
-==> Member 1 — Game Engine & GUI
+==> Member 1 (Arwa Hossam ) — Game Engine & GUI
 
 - Design the 4×4×4 game board representation.
 - Implement valid move handling.
@@ -13,7 +13,7 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
 - Build the graphical user interface.
 - Connect the GUI with the game logic.
 
-==> Members 2 & 3 — Minimax & Alpha-Beta Pruning
+==> Members 2 & 3 (Mahmoud Abbass , Mahmoud Samy) — Minimax & Alpha-Beta Pruning
 
 - Implement the recursive Minimax algorithm.
 - Handle MAX and MIN player roles.
@@ -21,14 +21,14 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
 - Determine search depth.
 - Return the best move for the AI.
 
-==> Members 4 & 5 — Heuristic Design
+==> Members 4 & 5 (Mohamed Ali , Mustafa Medhat) — Heuristic Design
 
 - Design the Cubic-specific evaluation function.
 - Define scoring rules for board patterns.
 - Evaluate winning opportunities and threats.
 - Determine suitable heuristic weights.
 
-==> Member 6 — Optimization & Integration
+==> Member 6 (Karim Saeed) — Optimization & Integration 
 
 - Improve AI performance.
 - Apply Move Ordering and Iterative Deepening.
@@ -45,10 +45,10 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
     -That means 4 layers, with each layer containing 4 rows, and each row containing 4 columns.
 
 2. Field values: 
-        Value	Meaning
-            0	Empty
-            1	Human Player
-            2	AI Player
+        Value='Meaning'
+            0 = 'Empty' , 
+            1 = 'Human Player' , 
+            2 = 'AI Player'
 
 3. Move Representation:
     - Each move will be a Tuple: (layer, row, col)
@@ -56,11 +56,11 @@ An Intelligent Cubic Player using Minimax, Alpha-Beta Pruning, and Heuristic Fun
   without modifying the original board.
 
 4. Game Engine Functions:
-    => create_board()
-    => get_valid_moves(board)
-    => make_move(board, move, player)
-    => check_winner(board)
-    => is_draw(board)
+    => create_board() //   
+    => get_valid_moves(board) //   
+    => make_move(board, move, player) //   
+    => check_winner(board) //   
+    => is_draw(board) //   
     => get_winning_lines()
 
 5. Heuristic Function:
