@@ -28,8 +28,7 @@ def get_valid_moves(board):
 			for col in range(BOARD_SIZE):
 				
 				if board[layer][row][col] == EMPTY:
-					move = (layer + 1 , row + 1 , col + 1)
-					valid_moves.append(move)
+					valid_moves.append((layer , row , col))
 	
 	return valid_moves
 
@@ -46,10 +45,6 @@ def make_move(board, move, player):
         and 1 <= col <= BOARD_SIZE
     ):
         raise ValueError("Move is outside the board.")
-
-    layer -= 1
-    row -= 1
-    col -= 1
 
     if board[layer][row][col] != EMPTY:
         raise ValueError("Cell is already occupied.")
