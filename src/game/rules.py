@@ -1,4 +1,4 @@
-from board import BOARD_SIZE, EMPTY
+from .board import BOARD_SIZE, EMPTY
 
 WINNING_LENGTH = 4
 
@@ -100,7 +100,7 @@ def is_draw(board):
     for layer in range(BOARD_SIZE):
         for row in range(BOARD_SIZE):
             for col in range(BOARD_SIZE):
-                
+
                 if board[layer][row][col] == EMPTY:
                     return False
 
