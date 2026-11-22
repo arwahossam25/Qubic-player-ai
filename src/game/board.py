@@ -40,9 +40,9 @@ def make_move(board, move, player):
         raise ValueError("Player must be HUMAN or AI.")
 
     if not (
-        1 <= layer <= BOARD_SIZE
-        and 1 <= row <= BOARD_SIZE
-        and 1 <= col <= BOARD_SIZE
+        0 <= layer < BOARD_SIZE
+        and 0 <= row < BOARD_SIZE
+        and 0 <= col < BOARD_SIZE
     ):
         raise ValueError("Move is outside the board.")
 
