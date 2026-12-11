@@ -1,12 +1,13 @@
-from dataclasses import dataclass
 import math
-from typing import Callable, List, Optional, Tuple
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import List, Optional, Tuple
 
 from src.game.board import AI, BOARD_SIZE, EMPTY, HUMAN, get_valid_moves, make_move
-from src.game.rules import check_winner, is_draw
+from src.game.rules import check_winner
 
-Board = List[List[List[int]]]
-Move = Tuple[int, int, int]
+Board = list[list[list[int]]]
+Move = tuple[int, int, int]
 EvaluateFn = Callable[[Board, int], float]
 
 WIN_SCORE = 1_000_000_000
@@ -69,6 +70,9 @@ def _validate_bound(value: float, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or math.isnan(value):
         raise ValueError(f"{name} must be a valid number.")
 
+def _validate_use_alpha_beta(use_alpha_beta: bool) -> None:
+    if not isinstance(use_alpha_beta, bool):
+        raise ValueError("use_alpha_beta must be a boolean.")
 
 def _evaluate_leaf(board: Board, ai_player: int, evaluate_fn: EvaluateFn) -> float:
     score = evaluate_fn(board, ai_player)
@@ -86,7 +90,7 @@ def _minimax_recursive(
     ai_player: int,
     evaluate_fn: EvaluateFn,
     use_alpha_beta: bool,
-    stats: Optional[SearchStats],
+    stats: SearchStats | None,
 ) -> float:
     if stats is not None:
         stats.nodes_visited += 1
@@ -97,15 +101,11 @@ def _minimax_recursive(
             return float(WIN_SCORE + depth)
         return float(-WIN_SCORE - depth)
 
-    if is_draw(board):
-        return 0.0
-
-    if depth == 0:
-        return _evaluate_leaf(board, ai_player, evaluate_fn)
-
     valid_moves = get_valid_moves(board)
     if not valid_moves:
         return 0.0
+    if depth == 0:
+        return _evaluate_leaf(board, ai_player, evaluate_fn)
 
     opponent = _get_opponent(ai_player)
 
@@ -126,12 +126,16 @@ def _minimax_recursive(
                 use_alpha_beta,
                 stats,
             )
-            if eval_score > max_eval:
-                max_eval = eval_score
+
+            # if eval_score > max_eval:
+            #      max_eval = eval_score
+
+            max_eval = max(max_eval, eval_score)
 
             if use_alpha_beta:
-                if eval_score > alpha:
-                    alpha = eval_score
+                # if eval_score > alpha:
+                #     alpha = eval_score
+                alpha = max(alpha, eval_score)
                 if beta <= alpha:
                     remaining = total_moves - idx - 1
                     if stats is not None and remaining > 0:
@@ -157,12 +161,14 @@ def _minimax_recursive(
             use_alpha_beta,
             stats,
         )
-        if eval_score < min_eval:
-            min_eval = eval_score
+        # if eval_score < min_eval:
+        #     min_eval = eval_score
+        min_eval = min(min_eval, eval_score)
 
         if use_alpha_beta:
-            if eval_score < beta:
-                beta = eval_score
+            # if eval_score < beta:
+            #     beta = eval_score
+            beta = min(beta, eval_score)
             if beta <= alpha:
                 remaining = total_moves - idx - 1
                 if stats is not None and remaining > 0:
@@ -208,6 +214,7 @@ def minimax(
         raise ValueError("maximizing_player must be a boolean.")
     _validate_player(ai_player)
     _validate_evaluate_fn(evaluate_fn)
+    _validate_use_alpha_beta(use_alpha_beta)
 
     return _minimax_recursive(
         board=board,
@@ -238,11 +245,12 @@ def find_best_move(
     _validate_depth(depth, min_depth=1)
     _validate_player(ai_player)
     _validate_evaluate_fn(evaluate_fn)
+    _validate_use_alpha_beta(use_alpha_beta)
 
     if stats is not None:
         stats.nodes_visited += 1
 
-    if check_winner(board) is not None or is_draw(board):
+    if check_winner(board) is not None :
         return None
 
     valid_moves = get_valid_moves(board)
@@ -274,8 +282,9 @@ def find_best_move(
             best_move = move
 
         if use_alpha_beta:
-            if score > alpha:
-                alpha = score
+            # if score > alpha:
+            #     alpha = score
+            alpha = max(alpha, score)
             if beta <= alpha:
                 remaining = total_moves - idx - 1
                 if stats is not None and remaining > 0:
