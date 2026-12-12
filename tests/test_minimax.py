@@ -492,6 +492,27 @@ class TestMinimaxAI(unittest.TestCase):
         with self.assertRaises(ValueError):
             minimax(valid_board, depth=0, maximizing_player="yes")
 
+    def test_passes_player_to_move_when_supported(self):
+        seen_turns = []
+
+        def turn_aware_eval(board, ai_player, player_to_move=None):
+            seen_turns.append(player_to_move)
+            return 0.0
+
+        board = create_board()
+        # Equal piece counts (1 AI, 1 HUMAN), yet AI is about to move (AI started first).
+        board[0][0][0] = AI
+        board[3][3][3] = HUMAN
+
+        # depth=1 -> AI plays, so at leaf it is HUMAN's turn
+        minimax(board, depth=1, maximizing_player=True, ai_player=AI, evaluate_fn=turn_aware_eval)
+        self.assertTrue(all(turn == HUMAN for turn in seen_turns))
+
+        seen_turns.clear()
+        # depth=2 -> AI plays then HUMAN plays, so at leaf it is AI's turn (even though counts are equal)
+        minimax(board, depth=2, maximizing_player=True, ai_player=AI, evaluate_fn=turn_aware_eval)
+        self.assertTrue(all(turn == AI for turn in seen_turns))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

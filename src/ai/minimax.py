@@ -1,3 +1,4 @@
+import inspect
 import math
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -8,7 +9,7 @@ from src.game.rules import check_winner
 
 Board = list[list[list[int]]]
 Move = tuple[int, int, int]
-EvaluateFn = Callable[[Board, int], float]
+EvaluateFn = Callable[..., float]
 
 WIN_SCORE = 1_000_000_000
 _VALID_CELL_VALUES = (EMPTY, HUMAN, AI)
@@ -80,8 +81,37 @@ def _validate_use_alpha_beta(use_alpha_beta: bool) -> None:
 
 
 
-def _evaluate_leaf(board: Board, ai_player: int, evaluate_fn: EvaluateFn) -> float:
-    score = evaluate_fn(board, ai_player)
+def _supports_player_to_move(evaluate_fn: EvaluateFn) -> bool:
+    """Return True if evaluate_fn accepts a 3rd positional argument (player_to_move)."""
+    try:
+        sig = inspect.signature(evaluate_fn)
+    except (TypeError, ValueError):
+        return False
+
+    positional = 0
+    for param in sig.parameters.values():
+        if param.kind == inspect.Parameter.VAR_POSITIONAL:
+            return True
+        if param.kind in (
+            inspect.Parameter.POSITIONAL_ONLY,
+            inspect.Parameter.POSITIONAL_OR_KEYWORD,
+        ):
+            positional += 1
+    return positional >= 3
+
+
+def _evaluate_leaf(
+    board: Board,
+    ai_player: int,
+    evaluate_fn: EvaluateFn,
+    player_to_move: int,
+    pass_turn: bool,
+) -> float:
+    score = (
+        evaluate_fn(board, ai_player, player_to_move)
+        if pass_turn
+        else evaluate_fn(board, ai_player)
+    )
     if isinstance(score, bool) or not isinstance(score, (int, float)) or math.isnan(score):
         raise ValueError("evaluate_fn must return a valid numeric score.")
     return float(score)
@@ -97,6 +127,7 @@ def _minimax_recursive(
     evaluate_fn: EvaluateFn,
     use_alpha_beta: bool,
     stats: SearchStats | None,
+    pass_turn: bool = False,
 ) -> float:
     if stats is not None:
         stats.nodes_visited += 1
@@ -110,10 +141,12 @@ def _minimax_recursive(
     valid_moves = get_valid_moves(board)
     if not valid_moves:
         return 0.0
-    if depth == 0:
-        return _evaluate_leaf(board, ai_player, evaluate_fn)
 
     opponent = _get_opponent(ai_player)
+
+    if depth == 0:
+        player_to_move = ai_player if maximizing_player else opponent
+        return _evaluate_leaf(board, ai_player, evaluate_fn, player_to_move, pass_turn)
 
     if maximizing_player:
         max_eval = float("-inf")
@@ -131,6 +164,7 @@ def _minimax_recursive(
                 evaluate_fn,
                 use_alpha_beta,
                 stats,
+                pass_turn,
             )
 
             # if eval_score > max_eval:
@@ -166,6 +200,7 @@ def _minimax_recursive(
             evaluate_fn,
             use_alpha_beta,
             stats,
+            pass_turn,
         )
         # if eval_score < min_eval:
         #     min_eval = eval_score
@@ -221,6 +256,7 @@ def minimax(
     _validate_player(ai_player)
     _validate_evaluate_fn(evaluate_fn)
     _validate_use_alpha_beta(use_alpha_beta)
+    pass_turn = _supports_player_to_move(evaluate_fn)
 
     return _minimax_recursive(
         board=board,
@@ -232,6 +268,7 @@ def minimax(
         evaluate_fn=evaluate_fn,
         use_alpha_beta=use_alpha_beta,
         stats=stats,
+        pass_turn=pass_turn,
     )
 
 
@@ -252,6 +289,7 @@ def find_best_move(
     _validate_player(ai_player)
     _validate_evaluate_fn(evaluate_fn)
     _validate_use_alpha_beta(use_alpha_beta)
+    pass_turn = _supports_player_to_move(evaluate_fn)
 
     if stats is not None:
         stats.nodes_visited += 1
@@ -281,6 +319,7 @@ def find_best_move(
             evaluate_fn=evaluate_fn,
             use_alpha_beta=use_alpha_beta,
             stats=stats,
+            pass_turn=pass_turn,
         )
 
         if score > best_score:
