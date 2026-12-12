@@ -66,13 +66,19 @@ def _validate_evaluate_fn(evaluate_fn: EvaluateFn) -> None:
         raise ValueError("evaluate_fn must be callable.")
 
 
+
+
 def _validate_bound(value: float, name: str) -> None:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or math.isnan(value):
         raise ValueError(f"{name} must be a valid number.")
 
+
+
 def _validate_use_alpha_beta(use_alpha_beta: bool) -> None:
     if not isinstance(use_alpha_beta, bool):
         raise ValueError("use_alpha_beta must be a boolean.")
+
+
 
 def _evaluate_leaf(board: Board, ai_player: int, evaluate_fn: EvaluateFn) -> float:
     score = evaluate_fn(board, ai_player)
